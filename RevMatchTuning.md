@@ -23,8 +23,8 @@ First, make a data log that just shows you idling for a few seconds and then slo
 The rev match code has a calibration mode to help you get the Throttle Plate Angle table just right. To enter calibration mode:
 
 1. Warm up the engine. The will not enable rev matching or calibration unless the coolant is at 160F / 71C or higher. The ECU only knows your water temperature, but you should make sure the oil is warm too, by driving for at least 5 minutes after the coolant warms up.
-1. Put the car on jack stands. You're about to do something functionally equivalent to forcing your gas pedal down with a stick against the seat. You don't want the car to go anywhere during this process.
-1. If you're too lazy to put the car on jack stands, at least aim the car at something that won't move if you hit it - preferably a boulder larger than your car. If you screw this up, that should hurt you and your car, but nobody else and nobody else's car.
+1. Aim the car at something that won't move if you hit it - preferably a boulder larger than your car. If you screw this up, that should hurt you and your car, but nobody else and nobody else's car.
+1. Put the car on jack stands. You're about to do something functionally equivalent to forcing your gas pedal down with a stick against the seat. You really, really don't want the car to go anywhere during this process.
 1. In the logger, select the "Rev Match Target Downshift RPM" and "Rev Match Throttle Plate Target" parameters, and start the logger.
 1. Make sure that rev matching is enabled, by holding the "cancel cruise control" switch for at least one second.
 1. Release the cruise-cancel switch.
@@ -32,10 +32,14 @@ The rev match code has a calibration mode to help you get the Throttle Plate Ang
 
 You might notice the idle changing from whatever your normal idle speed is (by default, 750 RPM), to whatever the lowest value in the throttle plate angle table is (by default, 1000 RPM).
 
-To exit calibration mode, release the brake, press the clutch, or move the shifter out of neutral. Any one of those things will suffice. You don't have to do them all. RPM will drop back to your normal idle speed.
+**To exit calibration mode:** Release the brake, press the clutch, or move the shifter out of neutral. Any one of those things will suffice. You don't have to do them all. RPM will drop back to your normal idle speed.
 
-Again, hold the brake pedal firmly. It is rather unlikely that your car will leap forward, because it is in neutral, but you're kinda screwed if it goes into gear for some reason while it's in calibration mode. Seriously, don't **** this up.
+Again, hold the brake pedal firmly. It is rather unlikely that your car will leap forward, because it is in neutral, and on jack stands, and aimed at a boulder, but you're really screwed if it somehow goes into gear with the tires on the ground while it's in calibration mode. Seriously, don't **** this up.
 
 While in calibration mode, you can make small changes to the throttle opening angle by pressing the "accelerate/resume" and "set/coast" cruise-control switches. 
 
-While in calibration mode, you can select a different RPM target by 
+While in calibration mode, you can select a different RPM target by holding the "enable cruise" button while using the accel/coast switches. 
+
+Get the car to maintain each of the RPM targets in the Throttle Plate Angle table for a couple seconds, then exit calibration mode.
+
+Use the data in the log to update the Throttle Plate Angle table.
