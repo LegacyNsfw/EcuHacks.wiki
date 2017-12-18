@@ -10,6 +10,8 @@ It's also a way to remind you that you're handing control of your car's throttle
 
 To enable rev matching, press the "cancel cruise control" switch and hold it for one full second. I typically hold it for two seconds, just to be sure. There's no feedback to indicate when you've held it long enough, so you won't notice anything until you actually use it.
 
+Rev matching is also disabled if you lug the engine. If RPM drops below 500, you'll need to re-enable it again. The intent was really to make sure that it is disabled every time you stop the engine. Just keep this in mind you fumble the clutch.
+
 # Deceleration rev matching
 
 If you use the clutch and brakes together, the rev-match code will assume that you're going to shift into the next-lower gear, because you're slowing down.
@@ -24,5 +26,4 @@ Sometimes when you shift to a lower gear, it's because you want to go faster. Su
 
 Before you downshift, tap the cruise-cancel switch. There's no time requirement, you can just tap it for an instant. For the next two seconds, simply pressing the clutch pedal will engage the downshift rev-matching - no brake pedal necessary. Press the clutch, revs increase, shift to the lower gear, release the clutch, and enjoy the smooth engagement. Then stomp on the gas and pass the slower vehicle. 
 
-There's no way to tell that you want to drop two gears at once (e.g. 5th to 3rd), so for that you'll need to repeat the whole process twice (5th to 4th, then 4th to 3rd) or just do it the old-fashioned way.
-
+There's no way to tell that you want to drop two gears at once (e.g. 5th to 3rd), so for that you'll need to repeat the whole process twice (shift from 5th to 4th, release the clutch to tell the ECU that you're in 4th now, and then shift from 4th to 3rd) or just do it the old-fashioned way.
