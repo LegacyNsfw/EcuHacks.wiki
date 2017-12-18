@@ -18,3 +18,11 @@ While that is a reasonable assumption, it's not perfect. Maybe you were just coa
 
 If you really were downshifting, just proceed as you normally would, and enjoy the fact that the engine RPM will automatically increase to smooth the transition into the next year. Move the shifter, release the clutch, and enjoy. 
 
+# Acceleration rev matching
+
+Sometimes when you shift to a lower gear, it's because you want to go faster. Suppose you're cruising along the highway, at 2500 RPM and at the posted speed limit (of course), and you come up behind a vehicle that's going significantly slower than the speed limit. If you simply stomp on the gas pedal, you'll accelerate, but only slowly. So you'll want to downshift first.
+
+Before you downshift, tap the cruise-cancel switch. There's no time requirement, you can just tap it for an instant. For the next two seconds, simply pressing the clutch pedal will engage the downshift rev-matching - no brake pedal necessary. Press the clutch, revs increase, shift to the lower gear, release the clutch, and enjoy the smooth engagement. Then stomp on the gas and pass the slower vehicle. 
+
+There's no way to tell that you want to drop two gears at once (e.g. 5th to 3rd), so for that you'll need to repeat the whole process twice (5th to 4th, then 4th to 3rd) or just do it the old-fashioned way.
+
