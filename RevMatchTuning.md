@@ -80,3 +80,9 @@ If you're not familiar with PID tuning, you should just increase or decrease all
 What you see in the default configuration has worked well enough for my car, but I'm sure there is a lot of room for optimization. I do not consider myself an expert PID magician - I guessed, and it worked, so increased all three by 50%, and I haven't touched it since. Subsequently changes should be much smaller - again, 5% seems reasonable.
 
 Higher gain will give faster, more accurate rev matching, and more aggressive throttle reduction as the clutch pedal is released.
+
+# Braking Downshift Target Adjustment
+
+I've found that rev-matching while braking is smoother if the target RPM is a bit lower than the mathematically ideal RPM for the current speed and the next gear. This is largely because the throttle opening that achieves the target RPM while coasting will also pull the car forward as the clutch begins to engage. So the car lurches as the clutch starts to engage (because the throttle is opened more than just a regular idle), and then lurches back once the clutch is completely released (because the throttle opening drops back to again).
+
+To address that, the target adjustment table gives you a way to target a lower "match" RPM. You can configure it with a larger adjustment for lower RPM and a smaller adjustment for higher RPM. As I write this, I'm using a 500 RPM difference at the low end, and a 200 RPM difference at the high end, but you should only consider this a starting point. I expect to find better values after additional experimentation.
