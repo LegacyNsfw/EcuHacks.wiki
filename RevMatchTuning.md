@@ -8,6 +8,10 @@ Add the ECU definition XML file to EcuFlash's definition directory.
 
 This section covers adjustments that need to be exactly correct for each car. Eventually we'll have enough examples of tuned ROMs that we can copy these from one car to another and be pretty confident that they'll work well, but for now you should expect to adjust them manually for every car.
 
+## Target RPM Limits
+
+Just make sure these are sane for your car. In particular, make sure the upper limit is below the fuel-cut RPM limiter. If it is above the limit you won't be able to use calibration mode properly.
+
 ## Gear Multipliers.
 
 In order to determine what gear you're in, the ECU is constantly computing the ratio between wheel speed and RPM. From the factory, your ECU compared that ratio to a set of thresholds to determine what gear you're in. For rev-matching it needs to know the actual multiplier for each gear, rather than the thresholds between the gears.
@@ -49,3 +53,30 @@ Get the car to maintain each of the RPM targets in the Throttle Plate Angle tabl
 
 Use the data in the log to update the Throttle Plate Angle table.
 
+# Advanced Tuning
+
+The default values in these tables will probably work well enough for most cars and drivers, but I'm sure there is room for improvement and/or for adjustments based on personal preferences.
+
+## Delays
+
+These are mostly matters of personal preference.
+* Throttle Takeover Duration determines how long the rev-match feature will be active after the driver presses the clutch pedal. You can also look at this as "how long will I have to wait if I activate rev matching by accident?" 
+* Acceleration-Downshift Grace Period determines how much time can elapse between tapping the cancel switch and pressing the clutch in the downshift-to-pass scenario.
+* Hold to Enable and Hold to Calibrate are pretty self-explanatory.
+
+## Feedback gains
+
+To test these, use calibration mode as described above, but with three changes:
+* Make sure that Enable Calibration Feedback is _enabled_.
+* You should log the actual RPM, target RPM, and all three feedback parameters.
+* The accel/coast switches will have no effect.
+
+Select different target RPM settings and watch how the engine behaves during the transitions.
+
+Tuning PID loops is largely just a matter of trial and error. If the gains are too high, the throttle plate will overshoot and/or oscillate (opening and closing rapidly, as RPM rises and falls rapidly). Basically you want the gains to be as high as possible without oscillating. The relationships between the gains are also tricky. 
+
+If you're not familiar with PID tuning, you should just increase or decrease all three by the same percentage, perhaps 5% or so.
+
+What you see in the default configuration has worked well enough for my car, but I'm sure there is a lot of room for optimization. I do not consider myself an expert PID magician - I guessed, and it worked, so increased all three by 50%, and I haven't touched it since. Subsequently changes should be much smaller - again, 5% seems reasonable.
+
+Higher gain will give faster, more accurate rev matching, and more aggressive throttle reduction as the clutch pedal is released.
