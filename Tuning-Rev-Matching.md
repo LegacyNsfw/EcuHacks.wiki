@@ -18,20 +18,20 @@ In order to determine what gear you're in, the ECU is constantly computing the r
 
 So, select the "Rev Match Gear Multiplier" and "Gear Position" parameters, and make a log where you run through every gear.
 
-The use the values from that log to fill in the "Rev Match - Gear Multipliers" table in your ROM.
+Then use the values from that log to fill in the "Rev Match - Gear Multipliers" table in your ROM.
 
 ## Throttle Plate Angle - Coarse Tuning
 
-Rev matching requires a table that tells the ECU how much to open the throttle to achive a desired RPM. The values that are in this table are just a starting point - they worked for me, but they will probably need some adjustment to work for you.
+Rev matching requires a table that tells the ECU how much to open the throttle to achieve a desired RPM. The values that are in this table are just a starting point - they worked for me, but they will probably need some adjustment to work for you.
 
-First, make a data log that just shows you idling for a few seconds and then slowly increasing throttle until RPM rises to 7000 (or whatever maximum you want). Then use the values from that log to adjust the values in the Throttle Plate Angle table.
+First, make a data log with the engine speed and throttle plate target parameters... Begin the log by idling for a few seconds, and then slowly increase throttle until RPM rises to 7000 (or whatever maximum you want). Then use the values from that log to adjust the values in the Throttle Plate Angle table. You might want to do two or three logs like this, averaging the throttle plate values that you see around the RPM values you need.
 
 ## Throttle Plate Angle - Fine Tuning
 
 The rev match code has a calibration mode to help you get the Throttle Plate Angle table just right. To enter calibration mode:
 
 1. Flash a ROM that has the Enable Calibration Feedback switch **disabled**.
-1. Warm up the engine. The will not enable rev matching or calibration unless the coolant is at 160F / 71C or higher. The ECU only knows your water temperature, but you should make sure the oil is warm too, by driving for at least 5 minutes after the coolant warms up.
+1. Warm up the engine. The software will not enable rev matching or calibration unless the coolant is at 160F / 71C or higher. The ECU only knows your water temperature, but you should make sure the oil is warm too, by driving for at least 5 more minutes after the coolant warms up.
 1. Aim the car at something that won't move if you hit it - preferably a boulder larger than your car. If you screw this up, that should hurt you and your car, but nobody else and nobody else's car.
 1. Put the car on jack stands. You're about to do something functionally equivalent to forcing your gas pedal down with a stick against the seat. You really, really don't want the car to go anywhere during this process.
 1. In the logger, select the "Rev Match Target Downshift RPM" and "Rev Match Throttle Plate Target" parameters, and start the logger.
@@ -43,7 +43,7 @@ You might notice the idle changing from whatever your normal idle speed is (by d
 
 **To exit calibration mode:** Release the brake, press the clutch, or move the shifter out of neutral. Any one of those things will suffice. You don't have to do them all. RPM will drop back to your normal idle speed.
 
-Again, hold the brake pedal firmly. It is rather unlikely that your car will leap forward, because it is in neutral, and on jack stands, and aimed at a boulder, but you're really screwed if it somehow goes into gear with the tires on the ground while it's in calibration mode. Seriously, don't **** this up.
+Again, hold the brake pedal firmly. It is rather unlikely that your car will leap forward, because it is in neutral, and on jack stands, and aimed at a boulder, but you're really screwed if it somehow goes into gear with the tires on the ground while it's in calibration mode. Seriously, don't fuck this up.
 
 While in calibration mode, you can make small changes to the throttle opening angle by pressing the "accelerate/resume" and "set/coast" cruise-control switches. 
 
@@ -60,7 +60,7 @@ The default values in these tables will probably work well enough for most cars 
 ## Delays
 
 These are mostly matters of personal preference.
-* Throttle Takeover Duration determines how long the rev-match feature will be active after the driver presses the clutch pedal. You can also look at this as "how long will I have to wait if I activate rev matching by accident?" 
+* Throttle Takeover Duration determines how long the rev-match feature will be active after the driver presses the clutch pedal. You can also look at this as "how long will I have to wait when I activate rev matching by accident?" (Note, that's "when" not "if" because rev matching is activated every time you press the brake and clutch pedals at the same time.)
 * Acceleration-Downshift Grace Period determines how much time can elapse between tapping the cancel switch and pressing the clutch in the downshift-to-pass scenario.
 * Hold to Enable and Hold to Calibrate are pretty self-explanatory.
 
@@ -68,7 +68,7 @@ These are mostly matters of personal preference.
 
 To test these, use calibration mode as described above, but with three changes:
 * Make sure that Enable Calibration Feedback is _enabled_.
-* You should log the actual RPM, target RPM, and all three feedback parameters.
+* You should log the actual RPM, target RPM, and all three feedback parameters (proportional, integral, and derivative).
 * The accel/coast switches will have no effect.
 
 Select different target RPM settings and watch how the engine behaves during the transitions.
@@ -77,9 +77,15 @@ Tuning PID loops is largely just a matter of trial and error. If the gains are t
 
 If you're not familiar with PID tuning, you should just increase or decrease all three by the same percentage, perhaps 5% or so.
 
-What you see in the default configuration has worked well enough for my car, but I'm sure there is a lot of room for optimization. I do not consider myself an expert PID magician - I guessed, and it worked, so increased all three by 50%, and I haven't touched it since. Subsequently changes should be much smaller - again, 5% seems reasonable.
+What you see in the default configuration has worked well enough for my car, but I'm sure there is a lot of room for optimization. I do not consider myself an expert PID magician. 
 
-Higher gain will give faster, more accurate rev matching, and more aggressive throttle reduction as the clutch pedal is released.
+(At the time I'm writing this, I've decided to keep the integral gain at zero. The problem with non-zero integral gain is that it will always overshoot the target RPM, and then slowly drop down to the target. That's just the nature of integral feedback. And I think that the target-RPM-to-throttle-angle table is already doing what the integral term would normally do.)
+
+Note that higher gains will give faster, more accurate rev matching, and more aggressive throttle reduction as the clutch pedal is released.
+
+Note that if the gains are too high, the throttle plate and RPM will oscillate around the target value, rather than holding steady.
+
+So basically you want to turn up the gain until it oscillates, and then turn it down until it stops oscillating.
 
 # Braking Downshift Target Adjustment
 
