@@ -14,9 +14,9 @@ Rev matching is also disabled if you lug the engine. If RPM drops below 500, you
 
 # First, some side effects...
 
-If you press the brake and clutch at the same time, the engine will rev up, for one second (you can adjust the duration). If you don't want rev matching, or if you weren't expecting it, _don't panic_. Just hold the clutch pedal down for one second (or however long you configured the duration). After that period, RPM will return to normal.
+If you press the brake and clutch at the same time, the engine will rev up, for one second (you can adjust the duration). If you don't want rev matching, or if you weren't expecting it, _don't panic_. Just continue to hold the clutch pedal down, and after one second (or however long you configured the duration), RPM will return to normal.
 
-If you do release the clutch, the throttle will return to normal (i.e. it will do whatever your right foot is telling it to do) but flywheel momentum will cause the car to lurch forward for an instant. You've got your other foot on the brake pedal, so use it if you need to. If you're in traffic, that lurch could be unsafe - another reason you shouldn't use this modification on public roads.
+If you do release the clutch, the throttle will also return to normal (i.e. it will do whatever your right foot is telling it to do), however flywheel momentum will cause the car to lurch forward very briefly. You've got your other foot on the brake pedal, so use it if you need to. If you're in traffic, that lurch could be unsafe - another reason you shouldn't use this modification on public roads.
 
 To avoid awkwardness, rev matching is disabled below 40 kph / 25 mph. You can change that too, but I don't recommend it. That feature is there for your safety and the safety of those around you. 
 
