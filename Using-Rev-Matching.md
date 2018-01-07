@@ -24,7 +24,7 @@ To avoid awkwardness, rev matching is disabled below 40 kph / 25 mph. You can ch
 
 If you use the clutch and brakes together, the rev-match code will assume that you're going to shift into the next-lower gear.
 
-While that is a reasonable assumption, it's not perfect. Maybe you were just coasting down a hill and didn't want to speed up too much. Don't be surprised when the engine revs up. If you're not actually planning to shift into a lower gear, just wait for one second, and RPM will drop back down to idle. **Don't panic. **
+While that is a reasonable assumption, it's not perfect. Maybe you were just coasting down a hill and didn't want to speed up too much. Don't be surprised when the engine revs up. If you're not actually planning to shift into a lower gear, just continue holding the clutch pedal down as you wait for one second. RPM will drop back down to idle. Again: _Don't panic._
 
 If you really were downshifting, just proceed as you normally would, and enjoy the fact that the engine RPM will automatically increase to smooth the transition into the next year. Move the shifter, release the clutch, and enjoy. 
 
