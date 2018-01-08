@@ -79,16 +79,32 @@ If you're not familiar with PID tuning, you should just increase or decrease all
 
 What you see in the default configuration has worked well enough for my car, but I'm sure there is a lot of room for optimization. I do not consider myself an expert PID magician. 
 
-(At the time I'm writing this, I've decided to keep the integral gain at zero. The problem with non-zero integral gain is that it will always overshoot the target RPM, and then slowly drop down to the target. That's just the nature of integral feedback. And I think that the target-RPM-to-throttle-angle table is already doing what the integral term would normally do.)
+At the time I'm writing this, I've decided to set the integral gain to zero. The problem with non-zero integral gain is that it will always overshoot the target RPM, and then slowly drop down to the target. That's just the nature of integral feedback. And I think that the target-RPM-to-throttle-angle table is already doing what the integral term would normally do.
 
-Note that higher gains will give faster, more accurate rev matching, and more aggressive throttle reduction as the clutch pedal is released.
+If you want to try using the integral term, here's a place to start:
 
-Note that if the gains are too high, the throttle plate and RPM will oscillate around the target value, rather than holding steady.
+> Proportional = 0.002000
+> Integral     = 0.000050
+> Derivative   = 0.000002
 
-So basically you want to turn up the gain until it oscillates, and then turn it down until it stops oscillating.
+I'm not saying this is a great place to stop, though. I came up with those gains by guessing, and then adjusting once. You'll notice some overshooting when you change the target RPM during calibration mode, but I drove with those gains for a while and the results were not bad. I think the zero-integral approach is a little more promising, but it is entirely possible that I just gave up too soon.
+
+If you experiment with integral feedback, please share your findings in the "Rev matching on downshift" thread in RomRaider's Subaru ECU Analysis forum.
+
+Some things to note about tuning feedback gains:
+
+Higher gains will give faster, more accurate rev matching, and more aggressive throttle reduction as the clutch pedal is released.
+
+If the gains are too high, the throttle plate and RPM will oscillate around the target value, rather than holding steady.
+
+So basically you want to turn up the gain until it oscillates, and then turn it down until it stops oscillating. And then try different balances of the proportional, integral, and derivative gains.
 
 # Braking Downshift Target Adjustment
 
-I've found that rev-matching while braking is smoother if the target RPM is a bit lower than the mathematically ideal RPM for the current speed and the next gear. This is largely because the throttle opening that achieves the target RPM while coasting will also pull the car forward as the clutch begins to engage. So the car lurches as the clutch starts to engage (because the throttle is opened more than just a regular idle), and then lurches back once the clutch is completely released (because the throttle opening drops back to again).
+I've found that rev-matching while braking is smoother if the target RPM is a bit lower than the mathematically ideal RPM for the current speed and the next gear. This is largely because the throttle opening that achieves the target RPM while coasting will also pull the car forward during the brief period in between when the clutch begins to engage and when the clutch switch changes state. So the car lurches as the clutch starts to engage (because the throttle is opened more than just a regular idle), and then lurches back once the clutch is completely released (because the throttle opening drops back to zero again).
 
 To address that, the target adjustment table gives you a way to target a lower "match" RPM. You can configure it with a larger adjustment for lower RPM and a smaller adjustment for higher RPM. As I write this, I'm using a 500 RPM difference at the low end, and a 200 RPM difference at the high end, but you should only consider this a starting point. I expect to find better values after additional experimentation.
+
+Another benefit of this approach is that when the clutch begins to engage, and the RPM begins to increase, the feedback code will assist with engine-braking by closing the throttle further. 
+
+This table could also be used to compensate for the integral-windup problem mentioned above in the section on feedback gain tuning. For example, if the feedback loop tends to overshoot by 200 RPM, you could reduce the target by another 200 RPM. However that assumes that you always shift with equal quickness, because if you shift more slowly the overshoot will wear off. I haven't really experimented with this yet, so I'm not sure how the pros and cons balance out. If you experiment with this, please post in the "Rev matching on downshift" thread in RomRaider's Subaru ECU Analysis forum.
