@@ -40,3 +40,20 @@ When rev matching is not active, the new function copies the target throttle pla
 (Of course there is a bunch more logic as well.)
 
 = RAM Addresses =
+
+All of the RAM addressed used by the stock ECU firmware are declared in ecuhacks.h. They're declared as #define macros, however in retrospect I probably should have used "const float *pFoo = " instead. Oh well.
+
+> #define pTargetThrottlePlatePosition_In  ((float*)0xFFFF5F04) 
+
+This is the E_Target_Throttle_Plate_PositionExt_E57 value noted in the dissassembly above. It's the value computed by the throttle-by-wire table lookup.
+
+> #define pTargetThrottlePlatePosition_Out ((float*)0xFFFF5EC4) 
+
+This is the value that the CopyOfTargetThrottlePlatePosition value noted in the dissassembly. The value at this address will be set to the value from the throttle-by-wire table lookup or the value calculated to achieve rev matching.
+
+#define pCurrentGear                     ((char*) 0xFFFF52F9)
+
+If you're using IDA after running XmlToIdc.exe, this is E_Gear_CalculatedExt_E59. Take a look at the function that sets this value. You'll see that the ECU divides the vehicle speed by RPM, and compares the ratio against the values in the "Gear Determination Thresholds" table. This is that ratio.
+
+During tuning, this value must be logged to discover the correct ratio for each gear. Those values will the be placed into a new table (with one entry per gear of course). At run time, the rev-match code selects the ratio for the gears above and below the current gear, and uses those ratios to calculate the desired RPM for upshifts and downshifts.
+
