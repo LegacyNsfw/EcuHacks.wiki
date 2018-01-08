@@ -6,7 +6,7 @@ It's also a way to prevent _you_ from being surprised by this feature. It has so
 
 It's also a way to discourage you from using this feature all the time. **This is for track use only.**
 
-It's also a way to remind you that you're handing control of your car's throttle to software that was written by some random guy you've never met, who you have very little reason to trust. While I've done what I can to keep this predictable and reliable and safe, there are inherent risks in that very idea. Be super careful with this. Always remember that if the engine revs up unexpectedly, all you have to do is hold the clutch pedal down and wait.
+It's also a way to remind you that you're handing control of your car's throttle to software that was written by some random guy you've never met, who you have very little reason to trust. While I've done what I can to keep this predictable and reliable and safe, there are inherent risks in that very idea. Be super careful with this. Always remember that if the engine revs up unexpectedly, all you have to do is hold the clutch pedal down and wait. The extra throttle will only last for one second (unless of course you change that - it's configurable).
 
 To enable rev matching, press the "cancel cruise control" switch and hold it for one full second. I typically hold it for two seconds, just to be sure. There's no feedback to indicate when you've held it long enough, so you won't notice anything until you actually use it.
 
