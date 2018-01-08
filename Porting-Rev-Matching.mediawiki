@@ -43,17 +43,46 @@ When rev matching is not active, the new function copies the target throttle pla
 
 All of the RAM addressed used by the stock ECU firmware are declared in ecuhacks.h. They're declared as #define macros, however in retrospect I probably should have used "const float *pFoo = " instead. Oh well.
 
-> #define pTargetThrottlePlatePosition_In  ((float*)0xFFFF5F04) 
+ #define pTargetThrottlePlatePosition_In  ((float*)0xFFFF5F04) 
 
 This is the E_Target_Throttle_Plate_PositionExt_E57 value noted in the dissassembly above. It's the value computed by the throttle-by-wire table lookup.
 
-> #define pTargetThrottlePlatePosition_Out ((float*)0xFFFF5EC4) 
+ #define pTargetThrottlePlatePosition_Out ((float*)0xFFFF5EC4) 
 
 This is the value that the CopyOfTargetThrottlePlatePosition value noted in the dissassembly. The value at this address will be set to the value from the throttle-by-wire table lookup or the value calculated to achieve rev matching.
 
-#define pCurrentGear                     ((char*) 0xFFFF52F9)
+ #define pCurrentGear                     ((char*) 0xFFFF52F9)
 
 If you're using IDA after running XmlToIdc.exe, this is E_Gear_CalculatedExt_E59. Take a look at the function that sets this value. You'll see that the ECU divides the vehicle speed by RPM, and compares the ratio against the values in the "Gear Determination Thresholds" table. This is that ratio.
 
+ #define pGearFactor                      ((float*)0xFFFF52FC)
+
 During tuning, this value must be logged to discover the correct ratio for each gear. Those values will the be placed into a new table (with one entry per gear of course). At run time, the rev-match code selects the ratio for the gears above and below the current gear, and uses those ratios to calculate the desired RPM for upshifts and downshifts.
 
+Note that this is different from the existing "Gear Determinations Thresholds" table in the stock firmware. The values in that table represent boundaries ''in between'' each of the ratios, so that the ECU can determine the current gear. The table used by the rev-matching function needs to know the precise ratio for each gear. 
+
+Also note that when you log this value, it will be the inverse (1/x) of the values shown in the threshold table in RomRaider / EcuFlash / etc. If you want them to agree, you can either alter the scaling used in the ECU definition, or alter the scaling used in the logger definition.
+
+ // I tried clearing in the 0x80 bit, but that wasn't sufficient. This must be forced to 16.
+ #define pOverrunFuelCutFlags_1           ((char*) 0xFFFF5A08) // AKA Flags023
+ #define OverrunFuelCutFlags_1_Defeat     16
+
+ // In addition to the above, these two must be forced to zero.
+ #define pOverrunFuelCutFlags_2           ((char*) 0xFFFF5555) // AKA Flags056 - zero in cruise, 1 or 15 during ordinary shifts
+ #define pOverrunFuelCutFlags_3           ((char*) 0xFFFF5A0A) // AKA Flags055 - zero in cruise, 240 during fuel cut
+
+The first value is the same one used by the LC/FFS hacks. The second and third values took some time to hunt down. See the A2WC522N.idc file in this repository. I'll add more explanation here as time allows.
+
+The stock firmware will cut fuel when the rev-match code tries to do its thing, because it is confused by the high RPM and low (zero) accelerator pedal angle. To defeat that fuel-cut, all three of the values above need to be overwritten as described in the comments above.
+
+ // The original ECU code adds this value to the throttle plate target, 
+ // which will cause the engine to rev much faster than the desired RPM.
+ // Forcing this to zero fixes that problem.
+ #define pThrottleCompensation            ((float*)0xFFFF5F2C)
+
+The stock firmware adds 3-5% to the throttle plate angle when the neutral switch is on and the vehicle speed is above some threshold. That caused the rev-matching code to overshoot the chosen RPM. This one took forever to hunt down - finding it was probably the hardest part of this whole project.
+
+
+
+ #define pNeutralAndOtherFlags            ((char*) 0xFFFF51C7)
+ #define NeutralSwitchBit 0x02
