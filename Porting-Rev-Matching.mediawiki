@@ -6,23 +6,23 @@
 1. Find the function that calls the throttle-by-wire functions.
 1. In my ROM, the throttle-by-wire functions are called from code that looks like this:
 
-> mov.l   #GetRequestedTorque, r2 ; This looks up the requested torque, based
-> jsr     @r2 ; GetRequestedTorque ; on the accelerator pedal angle.
-> nop
-> mov.l   #CopyRequestedTorque, r3
-> jsr     @r3 ; CopyRequestedTorque
-> nop
-> mov.l   #PossCalculateCruiseControlTorqueOffset, r2
-> jsr     @r2 ; PossCalculateCruiseControlTorqueOffset
-> nop
-> mov.l   #GetTargetThrottlePlatePosition, r3 ; This is the function that look up the target
-> jsr     @r3 ; GetTargetThrottlePlatePosition ; throttle plate angle based on requested torque.
-> nop
-> mov.l   #CopyTargetThrottlePlatePosition, r2 ; This method is where the rev-matching code
-> jsr     @r2 ; CopyTargetThrottlePlatePosition ; gets hooked in. Just change the JSR address.
-> nop
-> mov.l   #GetFilteredCopyOfTargetThrottlePlatePosition_2, r3
-> jsr     @r3 ; GetFilteredCopyOfTargetThrottlePlatePosition_2
+ mov.l   #GetRequestedTorque, r2 ; This looks up the requested torque, based
+ jsr     @r2 ; GetRequestedTorque ; on the accelerator pedal angle.
+ nop
+ mov.l   #CopyRequestedTorque, r3
+ jsr     @r3 ; CopyRequestedTorque
+ nop
+ mov.l   #PossCalculateCruiseControlTorqueOffset, r2
+ jsr     @r2 ; PossCalculateCruiseControlTorqueOffset
+ nop
+ mov.l   #GetTargetThrottlePlatePosition, r3 ; This is the function that look up the target
+ jsr     @r3 ; GetTargetThrottlePlatePosition ; throttle plate angle based on requested torque.
+ nop
+ mov.l   #CopyTargetThrottlePlatePosition, r2 ; This method is where the rev-matching code
+ jsr     @r2 ; CopyTargetThrottlePlatePosition ; gets hooked in. Just change the JSR address.
+ nop
+ mov.l   #GetFilteredCopyOfTargetThrottlePlatePosition_2, r3
+ jsr     @r3 ; GetFilteredCopyOfTargetThrottlePlatePosition_2
 
 The CopyTargetThrottlePlatePosition function is extremely simple:
 
