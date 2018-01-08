@@ -6,6 +6,12 @@
 # Find the function that calls the throttle-by-wire functions.
 # In my ROM, the throttle-by-wire functions are called from code that looks like this:
 
+ mov.l   #ComputeThrottleCompensation, r2 ; This is an important one, see below.
+ jsr     @r2 ; ComputeThrottleCompensation
+ nop
+ mov.l   #AssignRpmOrAlternative, r3
+ jsr     @r3 ; AssignRpmOrAlternative
+ nop
  mov.l   #GetRequestedTorque, r2 ; This looks up the requested torque, based
  jsr     @r2 ; GetRequestedTorque ; on the accelerator pedal angle.
  nop
@@ -80,9 +86,13 @@ The stock firmware will cut fuel when the rev-match code tries to do its thing, 
  // Forcing this to zero fixes that problem.
  #define pThrottleCompensation            ((float*)0xFFFF5F2C)
 
-The stock firmware adds 3-5% to the throttle plate angle when the neutral switch is on and the vehicle speed is above some threshold. That caused the rev-matching code to overshoot the chosen RPM. This one took forever to hunt down - finding it was probably the hardest part of this whole project.
+The stock firmware adds 3-5% to the throttle plate angle when the neutral switch is on and the vehicle speed is above some threshold. That caused the rev-matching code to overshoot the chosen RPM. This one took forever to hunt down - finding it was probably the hardest part of this whole project, but it turned out that the relevant code was right next to where the new code gets hooked in.
 
-
+This value gets set in the ComputeThrottleCompensation function that you'll find at the top of the list of JSR calls near the top of this page. This value is consumed in a function that I named AddThrottleCompensation, which is invoked from the same function, but 3 or 4 JSRs later. See the IDA disassembly for details.
 
  #define pNeutralAndOtherFlags            ((char*) 0xFFFF51C7)
  #define NeutralSwitchBit 0x02
+
+This is needed to confirm that the car is in neutral for calibration mode. You can find it by starting at the SsmGet_Switches_4_5_6_7_8_9 function in IDA (the function name comes from XmlToIdc.exe). In my ROM, the first subroutine called by that function is one that reads this memory location and checks the 0x02 bit. There are a few other "check bit" subroutines as well. In theory you could find this in the disassembly based on the ID of the SSM flag, but it might be easier (and more reliable) to just log all of the memory locations used by those "check bit" functions, and see which one changes when you move the gear shift lever in and out of neutral.
+
+Note that earlier versions of this hack used the clutch pedal rather than the neutral switch. But I was not exactly comfortable sitting there with the engine revved to 6500 RPM with my right foot off of the gas pedal and my left foot being the only thing keeping the crankshaft disconnected from the axles. That'd be a bad time to sneeze. Also, twin-disc clutches make a terrible racket when revved like that. Changing from the clutch pedal to the neutral switch solved both problems.
