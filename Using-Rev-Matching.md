@@ -10,7 +10,7 @@ It's also a way to remind you that you're handing control of your car's throttle
 
 To enable rev matching, press the "cancel cruise control" switch and hold it for one full second. I typically hold it for two seconds, just to be sure. There's no feedback to indicate when you've held it long enough, so you won't notice anything until you actually use it.
 
-Rev matching is also disabled if you lug the engine. If RPM drops below 500, you'll need to re-enable it again. The intent was really to make sure that it is disabled every time you stop the engine. Just keep this in mind if you stall the engine or lug it way down.
+Rev matching is also disabled if you lug the engine. If RPM drops below 500, you'll need to re-enable it again. The intent was really to make sure that it is disabled every time you stop the engine, so that whoever _starts_ the engine will need to re-enable it again. Just keep this in mind if you accidentally stall the engine or lug it way down.
 
 # First, some side effects...
 
