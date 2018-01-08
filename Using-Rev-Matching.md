@@ -12,13 +12,13 @@ To enable rev matching, press the "cancel cruise control" switch and hold it for
 
 Rev matching is also disabled if you lug the engine. If RPM drops below 500, you'll need to re-enable it again. The intent was really to make sure that it is disabled every time you stop the engine, so that whoever _starts_ the engine will need to re-enable it again. Just keep this in mind if you accidentally stall the engine or lug it way down.
 
-# First, some side effects...
+# The Surprising Side Effects
 
-If you press the brake and clutch at the same time, the engine will rev up, for one second (you can adjust the duration). If you don't want rev matching, or if you weren't expecting it, _don't panic_. Just continue to hold the clutch pedal down, and after one second (or however long you configured the duration), RPM will return to normal.
+If you press the brake and clutch at the same time, the engine will rev up, for one second (you can adjust the duration). If you don't want rev matching, or if you weren't expecting it, _don't panic_. Just continue to hold the clutch pedal down, and after one second (or whatever time you configured), RPM will return to normal.
 
 If you do release the clutch, the throttle will also return to normal (i.e. it will do whatever your right foot is telling it to do), however flywheel momentum will cause the car to lurch forward very briefly. You've got your other foot on the brake pedal, so use it if you need to. If you're in traffic, that lurch could be unsafe - another reason you shouldn't use this modification on public roads.
 
-To avoid awkwardness, rev matching is disabled below 40 kph / 25 mph. You can change that too, but I don't recommend it. That feature is there for your safety and the safety of those around you. 
+To avoid awkwardness, rev matching is disabled at speeds below 40 kph / 25 mph. You can change that too, but I don't recommend it. That feature is there for your safety and the safety of those around you. 
 
 # Deceleration Rev Matching
 
