@@ -26,9 +26,7 @@ While that is a reasonable assumption, it's not perfect. Maybe you were just coa
 
 # Deceleration Rev Matching
 
-If you really were braking and clutching with an intent to downshift, just proceed as you normally would, and enjoy the fact that the engine RPM will automatically increase to smooth the transition into the next gear. 
-
-Move the shifter down one gear, release the clutch, and enjoy. 
+If you really were braking and clutching with an intent to downshift, just proceed as you normally would: move the shifter down one gear, release the clutch, and enjoy the fact that the engine RPM automatically increased to smooth the transition into the next gear. 
 
 Note that the ECU has no way of knowing whether you're skipping gears - you'll have to toe-heel in that case, because it will only try to match revs for one gear lower that whatever gear you were in when you pressed the clutch.
 
