@@ -20,18 +20,22 @@ If you do release the clutch, the throttle will also return to normal (i.e. it w
 
 To avoid awkwardness, rev matching is disabled at speeds below 40 kph / 25 mph. You can change that too, but I don't recommend it. That feature is there for your safety and the safety of those around you. 
 
-# Deceleration Rev Matching
-
-If you use the clutch and brakes together, the rev-match code will assume that you're going to shift into the next-lower gear.
+Again, if you use the clutch and brakes together, the rev-match code will assume that you're going to shift into the next-lower gear.
 
 While that is a reasonable assumption, it's not perfect. Maybe you were just coasting down a hill and didn't want to speed up too much. Don't be surprised when the engine revs up. If you're not actually planning to shift into a lower gear, just continue holding the clutch pedal down as you wait for one second. RPM will drop back down to idle. Again: _Don't panic._
 
-If you really were downshifting, just proceed as you normally would, and enjoy the fact that the engine RPM will automatically increase to smooth the transition into the next year. Move the shifter, release the clutch, and enjoy. 
+# Deceleration Rev Matching
+
+If you really were braking and clutching with an intent to downshift, just proceed as you normally would, and enjoy the fact that the engine RPM will automatically increase to smooth the transition into the next gear. 
+
+Move the shifter down one gear, release the clutch, and enjoy. 
+
+Note that the ECU has no way of knowing whether you're skipping gears - you'll have to toe-heel in that case, because it will only try to match revs for one gear lower that whatever gear you were in when you pressed the clutch.
 
 # Acceleration Rev Matching
 
 Sometimes when you shift to a lower gear, it's because you want to go faster. Suppose you're cruising down the front straight, at 2500 RPM to let your brakes and engine cool off, and you come up behind a vehicle that's going significantly slower. If you simply stomp on the gas pedal, you'll accelerate, but only very slowly. So you'll want to downshift first.
 
-Before you downshift, tap the cruise-cancel switch. There's no time requirement - you can just tap it for an instant. For the next two seconds, simply pressing the clutch pedal will engage the downshift rev-matching - no brake pedal necessary. Press the clutch, revs increase, shift to the lower gear, release the clutch, and enjoy the smooth engagement. Then stomp on the gas and pass the slower vehicle. 
+Before you downshift, tap the cruise-cancel switch. There's no time requirement - you can just tap it for an instant. For the next two seconds (or whatever period you configure), simply pressing the clutch pedal will engage the downshift rev-matching - no brake pedal necessary. Press the clutch, revs increase, shift to the lower gear, release the clutch, and enjoy the smooth engagement. Then stomp on the gas and pass the slower vehicle. 
 
-There's no way to tell the ECU that you want to drop two gears at once (e.g. 5th to 3rd), so for that you'll need to repeat the whole process twice (shift from 5th to 4th, release the clutch so that the ECU will understand that you're in 4th now, and then shift from 4th to 3rd). Or just do it the old-fashioned way.
+There's no way to tell the ECU that you want to drop two gears at once (e.g. 5th to 3rd), so for that you'll need to repeat the whole process twice (shift from 5th to 4th, release the clutch so that the ECU will understand that you're in 4th now, and then tap the cruise-cancel switch again before you shift from 4th to 3rd). Or just do it the old-fashioned way with your toe and heel.
