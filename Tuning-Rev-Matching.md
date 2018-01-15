@@ -69,7 +69,8 @@ These are mostly matters of personal preference.
 To test these, use calibration mode as described above, but with three changes:
 * Make sure that Enable Calibration Feedback is _enabled_.
 * You should log the actual RPM, target RPM, and all three feedback parameters (proportional, integral, and derivative).
-* The accel/coast switches will have no effect.
+* The accel/coast switches will have no effect by themselves.
+* The accel/coast switches will still change the RPM target if used with the enable switch.
 
 Select different target RPM settings and watch how the engine behaves during the transitions.
 
@@ -101,10 +102,10 @@ So basically you want to turn up the gain until it oscillates, and then turn it 
 
 # Braking Downshift Target Adjustment
 
-I've found that rev-matching while braking is smoother if the target RPM is a bit lower than the mathematically ideal RPM for the current speed and the next gear. This is largely because the throttle opening that achieves the target RPM while coasting will also pull the car forward during the brief period in between when the clutch begins to engage and when the clutch switch changes state. So the car lurches as the clutch starts to engage (because the throttle is opened more than just a regular idle), and then lurches back once the clutch is completely released (because the throttle opening drops back to zero again).
+I've found that rev-matching while braking is smoother if the target RPM is a bit lower than the mathematically ideal RPM for the current speed and the next gear. This is largely because the throttle opening that achieves the target RPM while coasting will also pull the car forward during the brief period in between when the clutch begins to engage and when the clutch switch changes state. So the car lurches as the clutch starts to engage (because the throttle is opened more than just a regular idle), and then lurches back once the clutch is completely released (because the throttle opening drops back to idle again).
 
-To address that, the target adjustment table gives you a way to target a lower "match" RPM. You can configure it with a larger adjustment for lower RPM and a smaller adjustment for higher RPM. As I write this, I'm using a 500 RPM difference at the low end, and a 200 RPM difference at the high end, but you should only consider this a starting point. I expect to find better values after additional experimentation.
+To address that, the target adjustment table gives you a way to target a lower "match" RPM. You can configure it with different adjustments in different RPM ranges. As I write this, I'm using a 500 RPM difference at the low end, and a 200 RPM difference at the high end, but you should only consider this a starting point. I expect to find better values after additional experimentation.
 
 Another benefit of this approach is that when the clutch begins to engage, and the RPM begins to increase, the feedback code will assist with engine-braking by closing the throttle further. 
 
-This table could also be used to compensate for the integral-windup problem mentioned above in the section on feedback gain tuning. For example, if the feedback loop tends to overshoot by 200 RPM, you could reduce the target by another 200 RPM. However that assumes that you always shift with equal quickness, because if you shift more slowly the overshoot will wear off. I haven't really experimented with this yet, so I'm not sure how the pros and cons balance out. If you experiment with this, please post in the "Rev matching on downshift" thread in RomRaider's Subaru ECU Analysis forum.
+This table could also be used to compensate for the integral-windup problem mentioned above in the section on feedback gain tuning. For example, if the feedback loop tends to overshoot by 200 RPM, you could reduce the target by another 200 RPM. However that assumes that you always shift with equal quickness, because the overshoot will taper off pretty quickly. I haven't really experimented with this yet, so I'm not sure how the pros and cons balance out. If you experiment with this, please post in the "Rev matching on downshift" thread in RomRaider's Subaru ECU Analysis forum.
