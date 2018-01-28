@@ -4,7 +4,7 @@ Add the new parameters to your logger.xml file.
 
 Add the ECU definition XML file to EcuFlash's definition directory.
 
-# Basic Tuning
+# Absolutely Required
 
 This section covers adjustments that need to be exactly correct for each car. Eventually we'll have enough examples of tuned ROMs that we can copy these from one car to another and be pretty confident that they'll work well, but for now you should expect to adjust them manually for every car.
 
@@ -53,13 +53,25 @@ Get the car to maintain each of the RPM targets in the Throttle Plate Angle tabl
 
 Use the data in the log to update the Throttle Plate Angle table.
 
-## Flat-Foot Shifting
+# Optional
+
+## Braking Downshift Target Adjustment
+
+I've found that rev-matching while braking is smoother if the target RPM is a bit lower than the mathematically ideal RPM for the current speed and the next gear. This is largely because the throttle opening that achieves the target RPM while coasting will also pull the car forward during the brief period in between when the clutch begins to engage and when the clutch switch changes state. So the car lurches as the clutch starts to engage (because the throttle is opened more than just a regular idle), and then lurches back once the clutch is completely released (because the throttle opening drops back to idle again).
+
+To address that, the target adjustment table gives you a way to target a lower "match" RPM. You can configure it with different adjustments in different RPM ranges. As I write this, I'm using a 500 RPM difference at the low end, and a 200 RPM difference at the high end, but you should only consider this a starting point. I expect to find better values after additional experimentation.
+
+Another benefit of this approach is that when the clutch begins to engage, and the RPM begins to increase, the feedback code will assist with engine-braking by closing the throttle further. 
+
+This table could also be used to compensate for the integral-windup problem mentioned above in the section on feedback gain tuning. For example, if the feedback loop tends to overshoot by 200 RPM, you could reduce the target by another 200 RPM. However that assumes that you always shift with equal quickness, because the overshoot will taper off pretty quickly. I haven't really experimented with this yet, so I'm not sure how the pros and cons balance out. If you experiment with this, please post in the "Rev matching on downshift" thread in RomRaider's Subaru ECU Analysis forum.
+
+## Flat-Foot Shifting RPM Adjustment
 
 The rev match hack integrates with flat-foot-shifting. When FFS is active, it should target the right RPM for a relatively smooth upshift. I haven't tested this very much yet, but it seems to work. In the Fuel Cut table group, there is a Flat Foot Shifting table with fuel-cut and fuel-resume offsets. The cut and resume RPM will be calculated from the rev-matching RPM plus these offsets. 
 
 The table description states that the cut offset must be positive and the resume offset must be negative, but that's not exactly accurate. The cut offset just has to be greater than the resume offset. I need to change the table description to be clearer about that.
 
-# Advanced Tuning
+# Advanced Topics
 
 The default values in these tables will probably work well enough for most cars and drivers, but I'm sure there is room for improvement and/or for adjustments based on personal preferences.
 
@@ -106,12 +118,3 @@ If the gains are too high, the throttle plate and RPM will oscillate around the 
 
 So basically you want to turn up the gain until it oscillates, and then turn it down until it stops oscillating. And then try different balances of the proportional, integral, and derivative gains.
 
-# Braking Downshift Target Adjustment
-
-I've found that rev-matching while braking is smoother if the target RPM is a bit lower than the mathematically ideal RPM for the current speed and the next gear. This is largely because the throttle opening that achieves the target RPM while coasting will also pull the car forward during the brief period in between when the clutch begins to engage and when the clutch switch changes state. So the car lurches as the clutch starts to engage (because the throttle is opened more than just a regular idle), and then lurches back once the clutch is completely released (because the throttle opening drops back to idle again).
-
-To address that, the target adjustment table gives you a way to target a lower "match" RPM. You can configure it with different adjustments in different RPM ranges. As I write this, I'm using a 500 RPM difference at the low end, and a 200 RPM difference at the high end, but you should only consider this a starting point. I expect to find better values after additional experimentation.
-
-Another benefit of this approach is that when the clutch begins to engage, and the RPM begins to increase, the feedback code will assist with engine-braking by closing the throttle further. 
-
-This table could also be used to compensate for the integral-windup problem mentioned above in the section on feedback gain tuning. For example, if the feedback loop tends to overshoot by 200 RPM, you could reduce the target by another 200 RPM. However that assumes that you always shift with equal quickness, because the overshoot will taper off pretty quickly. I haven't really experimented with this yet, so I'm not sure how the pros and cons balance out. If you experiment with this, please post in the "Rev matching on downshift" thread in RomRaider's Subaru ECU Analysis forum.
