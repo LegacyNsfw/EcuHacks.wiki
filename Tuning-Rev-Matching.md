@@ -53,6 +53,12 @@ Get the car to maintain each of the RPM targets in the Throttle Plate Angle tabl
 
 Use the data in the log to update the Throttle Plate Angle table.
 
+## Flat-Foot Shifting
+
+The rev match hack integrates with flat-foot-shifting. When FFS is active, it should target the right RPM for a relatively smooth upshift. I haven't tested this very much yet, but it seems to work. In the Fuel Cut table group, there is a Flat Foot Shifting table with fuel-cut and fuel-resume offsets. The cut and resume RPM will be calculated from the rev-matching RPM plus these offsets. 
+
+The table description states that the cut offset must be positive and the resume offset must be negative, but that's not exactly accurate. The cut offset just has to be greater than the resume offset. I need to change the table description to be clearer about that.
+
 # Advanced Tuning
 
 The default values in these tables will probably work well enough for most cars and drivers, but I'm sure there is room for improvement and/or for adjustments based on personal preferences.
