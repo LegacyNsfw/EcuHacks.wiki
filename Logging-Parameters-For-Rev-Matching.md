@@ -4,6 +4,8 @@ The rev matching patch adds several data-logging parameters that are useful for 
 
 **Rev Match Current Gear** - This is the ECU's best guess as to what your current gear is, based on engine RPM and vehicle speed. Note that if you have the clutch pedal pressed, or if the transmission is in neutral, this can be inaccurate.
 
+While the clutch pedal is not pressed, this should always reflect that actual gear that you're in. If it doesn't you need to adjust the parameters in the Gear Determination Thresholds table.
+
 **Rev Match Target Upshift RPM** - This is the RPM that the ECU will try to achieve for shifting into the next higher gear. This is only used for flat-foot-shifting.
 
 **Rev Match Target Downshift RPM** - This is the RPM that the ECU will try to achieve for shifting into the next lower gear. This is used for downshift rev matching.
