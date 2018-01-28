@@ -55,6 +55,8 @@ Use the data in the log to update the Throttle Plate Angle table.
 
 # Optional 
 
+The default values in these tables will probably work well enough for most cars and drivers, but I'm sure there is room for improvement and/or for adjustments based on personal preferences.
+
 ## Delays
 
 These are mostly matters of personal preference.
@@ -80,7 +82,7 @@ The table description states that the cut offset must be positive and the resume
 
 # Advanced Tuning
 
-The default values in these tables will probably work well enough for most cars and drivers, but I'm sure there is room for improvement and/or for adjustments based on personal preferences.
+Tuning this stuff is optional. Explaining how to tune it is hard.
 
 ## Feedback gains
 
