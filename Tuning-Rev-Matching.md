@@ -4,7 +4,7 @@ Add the new parameters to your logger.xml file.
 
 Add the ECU definition XML file to EcuFlash's definition directory.
 
-# Absolutely Required
+# Highest Priorities
 
 This section covers adjustments that need to be exactly correct for each car. Eventually we'll have enough examples of tuned ROMs that we can copy these from one car to another and be pretty confident that they'll work well, but for now you should expect to adjust them manually for every car.
 
@@ -53,7 +53,14 @@ Get the car to maintain each of the RPM targets in the Throttle Plate Angle tabl
 
 Use the data in the log to update the Throttle Plate Angle table.
 
-# Optional
+# Optional 
+
+## Delays
+
+These are mostly matters of personal preference.
+* Throttle Takeover Duration determines how long the rev-match feature will be active after the driver presses the clutch pedal. You can also look at this as "how long will I have to wait when I activate rev matching by accident?" (Note, that's "when" not "if" because rev matching is activated every time you press the brake and clutch pedals at the same time.)
+* Acceleration-Downshift Grace Period determines how much time can elapse between tapping the cancel switch and pressing the clutch in the downshift-to-pass scenario.
+* Hold to Enable and Hold to Calibrate are pretty self-explanatory.
 
 ## Braking Downshift Target Adjustment
 
@@ -71,16 +78,9 @@ The rev match hack integrates with flat-foot-shifting. When FFS is active, it sh
 
 The table description states that the cut offset must be positive and the resume offset must be negative, but that's not exactly accurate. The cut offset just has to be greater than the resume offset. I need to change the table description to be clearer about that.
 
-# Advanced Topics
+# Advanced Tuning
 
 The default values in these tables will probably work well enough for most cars and drivers, but I'm sure there is room for improvement and/or for adjustments based on personal preferences.
-
-## Delays
-
-These are mostly matters of personal preference.
-* Throttle Takeover Duration determines how long the rev-match feature will be active after the driver presses the clutch pedal. You can also look at this as "how long will I have to wait when I activate rev matching by accident?" (Note, that's "when" not "if" because rev matching is activated every time you press the brake and clutch pedals at the same time.)
-* Acceleration-Downshift Grace Period determines how much time can elapse between tapping the cancel switch and pressing the clutch in the downshift-to-pass scenario.
-* Hold to Enable and Hold to Calibrate are pretty self-explanatory.
 
 ## Feedback gains
 
