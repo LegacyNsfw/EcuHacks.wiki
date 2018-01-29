@@ -34,6 +34,25 @@ Note that the ECU has no way of knowing whether you're skipping gears - you'll h
 
 Sometimes when you shift to a lower gear, it's because you want to go faster. Suppose you're cruising down the front straight, at 2500 RPM to let your brakes and engine cool off, and you come up behind a vehicle that's going significantly slower. If you simply stomp on the gas pedal, you'll accelerate, but only very slowly. So you'll want to downshift first.
 
-Before you downshift, tap the cruise-cancel switch. There's no time requirement - you can just tap it for an instant. For the next two seconds (or whatever period you configure), simply pressing the clutch pedal will engage the downshift rev-matching - no brake pedal necessary. Press the clutch, revs increase, shift to the lower gear, release the clutch, and enjoy the smooth engagement. Then stomp on the gas and pass the slower vehicle. 
+Before you downshift, tap the cruise-cancel switch. There's no time requirement - you can just tap it for an instant. For the next two seconds (or whatever period you configure), simply pressing the clutch pedal will engage the downshift rev-matching - no brake pedal necessary. Tap the cruise-cancel switch, press the clutch, revs increase, shift to the lower gear, release the clutch, and enjoy the smooth engagement. Then stomp on the gas and pass the slower vehicle.  You have two seconds from the time you press the cruise-cancel switch to the time you press the clutch - if you wait longer, you won't get rev matching.
 
-There's no way to tell the ECU that you want to drop two gears at once (e.g. 5th to 3rd), so for that you'll need to repeat the whole process twice (shift from 5th to 4th, release the clutch so that the ECU will understand that you're in 4th now, and then tap the cruise-cancel switch again before you shift from 4th to 3rd). Or just do it the old-fashioned way with your toe and heel.
+You can also do consecutive brakeless downshifts:
+
+* Tap the cruise-cancel switch.
+* Downshift from 5th to 4th. You'll get rev-matching.
+* Release the clutch in 4th, just for an instant, so the ECU knows you're now in 4th.
+* Downshift from 4th to 3th. You'll get rev-matching again.
+* Floor it to accelerate. (This tells the ECU that you're done downshifting.)
+* Shift from 3rd to 4th. You will not get rev-matching.
+
+"Floor it to accelerate" really just means "press the accelerator more than 50%." There's a new value in the definition XML to set that threshold. That 50% value could probably be lower, but it's not a bad place to start.
+
+The two-second window mentioned above still applies, and the countdown restarts after each shift. So, if the driver in the example above just stayed in 3rd for two seconds, the follow shift would also not have rev-matching.
+
+Note that if you don't exceed that throttle threshold, the ECU will continue to think you want to downshift if you press the clutch within two seconds of the last shift or the cruise-cancel tap. If you don't actually want to downshift, either wait two seconds, or poke the throttle above the threshold. If you do neither of those things, your RPM will jump up when you press the clutch pedal. But don't worry, it'll return to normal no matter what you do:
+
+You could just hold the clutch down and wait two more seconds. Rev matching will deactivate and RPM will return to normal. 
+
+You could also just let the clutch out. You'll lurch forward for an instant (mostly due to flywheel momentum), but rev matching will deactivate when you're off the clutch.
+
+There's no way to tell the ECU that you want to drop two gears at once (e.g. 5th to 3rd), but the consecutive downshift approach works quite well.
