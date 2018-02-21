@@ -2,12 +2,12 @@
 
 In order to port this to other Subarus, you'll need to work with these tools:
 
-IDA Pro - available here: https://www.hex-rays.com/products/ida/index.shtml
+'''IDA Pro''' - available here: https://www.hex-rays.com/products/ida/index.shtml
 And see this thread: http://www.romraider.com/forum/viewtopic.php?f=40&t=6303
 
-HEW - see this thread: http://www.romraider.com/forum/viewtopic.php?f=40&t=7680
+'''HEW''' - see this thread: http://www.romraider.com/forum/viewtopic.php?f=40&t=7680
 
-Xml2Idc - see this thread: http://www.romraider.com/forum/viewtopic.php?f=40&t=6234
+'''Xml2Idc''' - see this thread: http://www.romraider.com/forum/viewtopic.php?f=40&t=6234
 
 = Hooking Into The Stock Code =
 
